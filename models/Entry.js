@@ -18,6 +18,10 @@ const EntrySchema = new mongoose.Schema({
         type: String,
         default: null
     },
+    emotionTags: {
+        type: [String],
+        default: []
+    },
     lastEdited: {
         type: Date,
         default: null

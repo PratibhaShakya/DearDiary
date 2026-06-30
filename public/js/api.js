@@ -107,6 +107,62 @@ const api = {
         });
 
         return response.ok;
+    },
+
+    // AI Chat
+    chat: async (messages) => {
+        const response = await fetch(`${API_URL}/ai/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages })
+        });
+        const data = await response.json();
+        return { ok: response.ok, data };
+    },
+
+    // Diaries
+    getDiaries: async () => {
+        const token = localStorage.getItem('token');
+        if (!token) return [];
+
+        const response = await fetch(`${API_URL}/diaries`, {
+            headers: { 'x-auth-token': token }
+        });
+        if (response.ok) {
+            return await response.json();
+        }
+        return [];
+    },
+
+    createDiary: async (diaryData) => {
+        const token = localStorage.getItem('token');
+        if (!token) return null;
+
+        const response = await fetch(`${API_URL}/diaries`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-auth-token': token
+            },
+            body: JSON.stringify(diaryData)
+        });
+
+        if (response.ok) {
+            return await response.json();
+        }
+        throw new Error('Failed to create diary collection');
+    },
+
+    deleteDiary: async (id) => {
+        const token = localStorage.getItem('token');
+        if (!token) return false;
+
+        const response = await fetch(`${API_URL}/diaries/${id}`, {
+            method: 'DELETE',
+            headers: { 'x-auth-token': token }
+        });
+
+        return response.ok;
     }
 };
 

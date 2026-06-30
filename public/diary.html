@@ -41,8 +41,18 @@
             </div>
 
             <div class="diary-tabs">
-                <button class="tab-btn active" onclick="switchDiaryTab('write')">Write Entry</button>
-                <button class="tab-btn" onclick="switchDiaryTab('view')">View Entries</button>
+                <button class="tab-btn active" id="tabWrite" onclick="switchDiaryTab('write')" style="display:flex;align-items:center;gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    Write Entry
+                </button>
+                <button class="tab-btn" id="tabView" onclick="switchDiaryTab('view')" style="display:flex;align-items:center;gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+                    View Entries
+                </button>
+                <button class="tab-btn" id="tabCompile" onclick="switchDiaryTab('compile')" style="display:flex;align-items:center;gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    My Diaries
+                </button>
             </div>
 
             <div class="diary-content">
@@ -89,27 +99,52 @@
                     </div>
 
                     <div class="media-tools">
-                        <button class="media-btn" onclick="document.getElementById('imageInput').click()">📷 Add
-                            Image</button>
+                        <button class="media-btn" onclick="document.getElementById('imageInput').click()" style="display:flex;align-items:center;gap:8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            Add Image
+                        </button>
                         <div class="emoji-picker-container">
-                            <button class="media-btn" onclick="toggleEmojiPicker()">😊 Emojis</button>
+                            <button class="media-btn" onclick="toggleEmojiPicker()" style="display:flex;align-items:center;gap:8px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+                                Emojis
+                            </button>
                             <div class="emoji-picker-panel" id="emojiPicker">
                                 <div class="emoji-categories">
-                                    <button class="emoji-category-btn"
-                                        onclick="showEmojiCategory('smileys')">😊</button>
-                                    <button class="emoji-category-btn" onclick="showEmojiCategory('nature')">🌸</button>
-                                    <button class="emoji-category-btn" onclick="showEmojiCategory('objects')">⚡</button>
-                                    <button class="emoji-category-btn"
-                                        onclick="showEmojiCategory('symbols')">❤️</button>
+                                    <button class="emoji-category-btn" onclick="showEmojiCategory('smileys')" title="Smileys">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+                                    </button>
+                                    <button class="emoji-category-btn" onclick="showEmojiCategory('nature')" title="Nature">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1-10 10 10 10 0 0 1 10-10zm0 4a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 2a4 4 0 1 1-4 4 4 4 0 0 1 4-4z"/><path d="M12 8a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg>
+                                    </button>
+                                    <button class="emoji-category-btn" onclick="showEmojiCategory('objects')" title="Objects">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                                    </button>
+                                    <button class="emoji-category-btn" onclick="showEmojiCategory('symbols')" title="Symbols">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                    </button>
                                 </div>
                                 <div class="emoji-grid" id="emojiGrid"></div>
                             </div>
                         </div>
+                        <!-- Voice Typing -->
+                        <button class="media-btn" id="voiceTypingBtn" onclick="toggleVoiceTyping()" title="Voice Typing" style="display:flex;align-items:center;gap:8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                            Dictate
+                        </button>
+                        <!-- Voice Note -->
+                        <button class="media-btn" onclick="openRecorder('audio')" title="Record Voice Note" style="display:flex;align-items:center;gap:8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                            Voice Note
+                        </button>
+                        <!-- Video Note -->
+                        <button class="media-btn" onclick="openRecorder('video')" title="Record Video Note" style="display:flex;align-items:center;gap:8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="3" rx="2"/><path d="m22 7-3.5 2 3.5 2Z"/><path d="M10 6v6l4-3-4-3Z"/></svg>
+                            Video Note
+                        </button>
                         <input type="file" id="imageInput" accept="image/*" multiple style="display: none">
                     </div>
 
                     <div class="journal-page">
-
                         <div id="diaryEditor" class="journal-editor" contenteditable="true" data-placeholder="Dear Diary,
 
 What's on your mind today?"></div>
@@ -122,6 +157,91 @@ What's on your mind today?"></div>
                 </div>
 
                 <div id="viewTab" class="entries-container" style="display: none;"></div>
+
+                <!-- Diary Compiler Tab -->
+                <div id="compileTab" class="diary-journal" style="display: none;">
+                    <div class="journal-header">
+                        <div class="journal-date" style="display:flex;align-items:center;gap:12px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            Compile My Diary
+                        </div>
+                        <div class="journal-greeting">Turn entries into a keepsake diary</div>
+                    </div>
+                    <div class="compile-form">
+                        <div class="compile-row">
+                            <div class="compile-field">
+                                <label>Diary Name</label>
+                                <input type="text" id="diaryName" placeholder="e.g. Summer 2025" class="compile-input">
+                            </div>
+                            <div class="compile-field">
+                                <label>Cover Colour</label>
+                                <input type="color" id="diaryCoverColor" value="#5c3d3d" class="compile-color-input">
+                            </div>
+                        </div>
+                        <div class="compile-row">
+                            <div class="compile-field">
+                                <label>From Date</label>
+                                <input type="date" id="compileStartDate" class="compile-input">
+                            </div>
+                            <div class="compile-field">
+                                <label>To Date</label>
+                                <input type="date" id="compileEndDate" class="compile-input">
+                            </div>
+                        </div>
+                        <div id="compilePreview" class="compile-preview" style="display:none;"></div>
+                        <div class="compile-actions">
+                            <button class="btn-secondary btn" onclick="previewDiaryCompile()" style="display:flex;align-items:center;gap:8px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+                                Preview Entries
+                            </button>
+                            <button class="btn" onclick="compileDiary()" style="display:flex;align-items:center;gap:8px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                Save & Open
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Saved Collections List -->
+                    <div class="saved-collections" id="savedCollectionsContainer" style="margin-top: 3rem; border-top: 2px dashed var(--mauve); padding-top: 2rem;">
+                        <h3 style="font-family: 'Playfair Display', serif; color: var(--brown); margin-bottom: 1.5rem;">Saved Collections</h3>
+                        <div id="diariesList" class="diaries-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
+                            <!-- Diaries will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Recorder Modal -->
+    <div id="recorderModal" class="recorder-modal" style="display:none;">
+        <div class="recorder-card">
+            <div class="recorder-header">
+                <h3 id="recorderTitle" style="display:flex;align-items:center;gap:10px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    Record Note
+                </h3>
+                <button onclick="closeRecorder()" class="close-recorder">✕</button>
+            </div>
+            <video id="recorderPreview" autoplay muted style="display:none; width:100%; border-radius:12px; max-height:200px; background:#000;"></video>
+            <div class="recorder-status">
+                <div class="recorder-dot" id="recorderDot" style="display:none;"></div>
+                <span id="recorderStatusText">Ready to record</span>
+                <span id="recorderTimer" style="font-weight:600; margin-left:auto;">0:00</span>
+            </div>
+            <div class="recorder-controls">
+                <button class="btn" id="recordStartBtn" onclick="startRecording()" style="display:flex;align-items:center;gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color:#e57373;"><circle cx="12" cy="12" r="10"/></svg>
+                    Start Recording
+                </button>
+                <button class="btn btn-secondary" id="recordStopBtn" onclick="stopRecording()" style="display:none;display:flex;align-items:center;gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect width="14" height="14" x="5" y="5" rx="2" ry="2"/></svg>
+                    Stop
+                </button>
+                <button class="btn" id="recordInsertBtn" onclick="insertRecording()" style="display:none;display:flex;align-items:center;gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Insert into Entry
+                </button>
             </div>
         </div>
     </div>

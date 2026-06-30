@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const Entry = require('../models/Entry');
+const { getEmotionTags } = require('./ai');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'secretkey';
 
@@ -37,6 +38,7 @@ router.get('/', auth, async (req, res) => {
                 hour: '2-digit', minute: '2-digit'
             }),
             mood: entry.mood,
+            emotionTags: entry.emotionTags,
             lastEdited: entry.lastEdited
         }));
 
@@ -54,11 +56,13 @@ router.get('/', auth, async (req, res) => {
 router.post('/', auth, async (req, res) => {
     try {
         console.log(`📝 Saving new entry for user: ${req.user.id}`);
+        const emotionTags = await getEmotionTags(req.body.content);
         const newEntry = new Entry({
             content: req.body.content,
             mood: req.body.mood,
             user: req.user.id,
-            date: req.body.date || Date.now()
+            date: req.body.date || Date.now(),
+            emotionTags: emotionTags
         });
 
         const entry = await newEntry.save();
@@ -74,6 +78,7 @@ router.post('/', auth, async (req, res) => {
                 hour: '2-digit', minute: '2-digit'
             }),
             mood: entry.mood,
+            emotionTags: entry.emotionTags,
             lastEdited: entry.lastEdited
         });
     } catch (err) {
@@ -99,6 +104,9 @@ router.put('/:id', auth, async (req, res) => {
         }
 
         console.log(`🔄 Updating entry ${req.params.id} for user ${req.user.id}`);
+        if (content && content !== entry.content) {
+            entry.emotionTags = await getEmotionTags(content);
+        }
         entry.content = content || entry.content;
         entry.mood = mood || entry.mood;
         entry.lastEdited = Date.now();

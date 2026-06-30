@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DearDiary - Your Safe Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600&family=Dancing+Script:wght@400;700&family=Caveat:wght@400;700&family=Indie+Flower&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a class="logo" href="index.html">
+            <img src="assets/images/logo.png" alt="Dear Diary">
+        </a>
+        <nav>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="navMenu"
+                aria-expanded="false">☰</button>
+            <ul id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="diary.html">Let it Out</a></li>
+                <li><a href="calm.html">Find Calm</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="navAuthContainer"></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="homePage" class="page active">
+        <section class="hero-section">
+            <svg class="wave-bg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+                <path d="M0,400 Q300,250 600,400 T1200,400 L1200,800 L0,800 Z" fill="#fcf9e8" opacity="0.7" />
+                <path d="M0,500 Q300,350 600,500 T1200,500 L1200,800 L0,800 Z" fill="#f5dcd4" opacity="0.5" />
+            </svg>
+            <div class="floating-shapes">
+                <div class="shape"></div>
+                <div class="shape"></div>
+                <div class="shape"></div>
+            </div>
+            <div class="hero-content">
+                <h1>Your Safe Space to Let it All Out, and Find Your Calm Again.</h1>
+                <p>Write, save, and reflect on your thoughts every day.</p>
+                <p class="subtitle">Start writing when you're ready.</p>
+                <a href="diary.html"><button class="btn">Begin My Diary</button></a>
+            </div>
+        </section>
+
+        <!-- What You Get -->
+        <section class="benefits-section">
+            <div class="benefits-header">
+                <h2>What You'll Get with DearDiary</h2>
+                <p>Everything you need for your wellness journey</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">✍️</div>
+                    <h3>Rich Text Editor</h3>
+                    <p>Express yourself with fonts, colors, emojis, images, and even drawings. Make every entry uniquely
+                        yours.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>100% Private</h3>
+                    <p>Your thoughts are encrypted and secure. Only you can access your entries. No one else.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧘</div>
+                    <h3>Calm Tools</h3>
+                    <p>Meditation timer, breathing exercises, calming music, and daily affirmations to find your peace.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="circle-decor circle-left"></div>
+            <div class="circle-decor circle-right"></div>
+            <div class="about-content">
+                <h2>What is DearDiary?</h2>
+                <p>DearDiary is your quiet corner on the web — a space to pour your thoughts, release the weight you've
+                    been carrying, and rediscover your calm, one word at a time. No judgment, no pressure, just you and
+                    your thoughts.</p>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="testimonials-header">
+                <h2>What Our Users Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"DearDiary has become my daily ritual. It's the safe space I didn't know
+                        I needed."</p>
+                    <p class="testimonial-author">— Sarah M.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The meditation timer and calming music help me unwind after stressful
+                        days. Truly therapeutic."</p>
+                    <p class="testimonial-author">— James K.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I love the creative freedom - adding images and drawings makes
+                        journaling so much more meaningful."</p>
+                    <p class="testimonial-author">— Emma L.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reminder-section">
+            <div class="reminder-card">
+                <h3>Gentle Reminder</h3>
+                <blockquote>"Take a deep breath. You're allowed to rest before you rise again."</blockquote>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-card">
+                <h2>Ready to Let it Out?</h2>
+                <p>Join thousands finding peace through daily reflection.</p>
+                <a href="diary.html"><button class="btn">Begin My Diary</button></a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a class="logo" href="index.html">
+                        <img src="assets/images/logo.png" alt="Dear Diary">
+                    </a>
+                    <p>Your safe space to let it all out and find your calm again.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="diary.html">Let it Out</a>
+                    <a href="calm.html">Find Calm</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                Made with love by DearDiary | Your thoughts are safe here.
+            </div>
+        </footer>
+    </div>
+    <div id="toast" class="toast"></div> <!-- dynamic messages shown here -->
+
+    <!-- Modals -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>Delete Entry?</h3>
+            <p>Are you sure you want to delete this entry? This cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary btn" onclick="cancelDelete()">Cancel</button>
+                <button class="btn" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginPromptModal" class="modal">
+        <div class="modal-content">
+            <h3>Save Your Entry</h3>
+            <p>Please login or sign up to save your diary entry.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary btn" onclick="closeLoginPrompt()">Cancel</button>
+                <button class="btn" onclick="goToAuth()">Login / Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meditation Fullscreen -->
+    <div id="meditationFullscreen" class="meditation-fullscreen">
+        <button class="exit-meditation" onclick="exitMeditation()">✕ Exit Fullscreen</button>
+        <div class="meditation-display">
+            <div class="timer-display" id="fullscreenTimer">05:00</div>
+            <div class="breathe-text" id="fullscreenBreathe">Breathe In...</div>
+            <div class="meditation-controls">
+                <button class="btn" onclick="pauseTimerFromFullscreen()">Pause</button>
+                <button class="btn" onclick="stopTimerFromFullscreen()">Stop</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Companion Cat -->
+    <div id="companion">
+        <div class="speech-bubble" id="speechBubble">
+            <button class="close-bubble" onclick="closeSpeechBubble()">x</button>
+            <p id="companionMessage"></p>
+        </div>
+
+        <svg class="companion-character" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+            onclick="toggleSpeechBubble()">
+            <ellipse cx="100" cy="130" rx="55" ry="65" fill="#D4A373" />
+            <circle cx="100" cy="75" r="45" fill="#E8C4A0" />
+            <path d="M 65 40 L 55 10 L 80 45 Z" fill="#D4A373" />
+            <path d="M 65 40 L 60 20 L 75 42 Z" fill="#F5D7B8" />
+            <path d="M 135 40 L 145 10 L 120 45 Z" fill="#D4A373" />
+            <path d="M 135 40 L 140 20 L 125 42 Z" fill="#F5D7B8" />
+            <ellipse cx="85" cy="70" rx="8" ry="12" fill="#3E2723" />
+            <ellipse cx="87" cy="67" rx="3" ry="4" fill="white" />
+            <ellipse cx="115" cy="70" rx="8" ry="12" fill="#3E2723" />
+            <ellipse cx="117" cy="67" rx="3" ry="4" fill="white" />
+            <path d="M 100 85 L 95 90 L 100 92 L 105 90 Z" fill="#C97B63" />
+            <path d="M 100 92 Q 95 95 90 93" stroke="#3E2723" stroke-width="2" fill="none" />
+            <path d="M 100 92 Q 105 95 110 93" stroke="#3E2723" stroke-width="2" fill="none" />
+            <line x1="50" y1="75" x2="75" y2="73" stroke="#3E2723" stroke-width="1.5" />
+            <line x1="50" y1="80" x2="75" y2="80" stroke="#3E2723" stroke-width="1.5" />
+            <line x1="50" y1="85" x2="75" y2="87" stroke="#3E2723" stroke-width="1.5" />
+            <line x1="150" y1="75" x2="125" y2="73" stroke="#3E2723" stroke-width="1.5" />
+            <line x1="150" y1="80" x2="125" y2="80" stroke="#3E2723" stroke-width="1.5" />
+            <line x1="150" y1="85" x2="125" y2="87" stroke="#3E2723" stroke-width="1.5" />
+            <circle cx="75" cy="82" r="6" fill="#F5D7B8" opacity="0.6" />
+            <circle cx="125" cy="82" r="6" fill="#F5D7B8" opacity="0.6" />
+            <ellipse cx="100" cy="145" rx="35" ry="45" fill="#F5E5D3" />
+            <ellipse cx="75" cy="175" rx="12" ry="20" fill="#D4A373" />
+            <ellipse cx="75" cy="185" rx="10" ry="8" fill="#E8C4A0" />
+            <ellipse cx="125" cy="175" rx="12" ry="20" fill="#D4A373" />
+            <ellipse cx="125" cy="185" rx="10" ry="8" fill="#E8C4A0" />
+            <path d="M 145 130 Q 170 120 175 95 Q 178 85 172 82" stroke="#D4A373" stroke-width="18" fill="none"
+                stroke-linecap="round" />
+            <path d="M 100 140 L 95 145 Q 90 150 95 155 Q 100 160 100 160 Q 100 160 105 155 Q 110 150 105 145 Z"
+                fill="#E07A7A" opacity="0.7" />
+        </svg>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

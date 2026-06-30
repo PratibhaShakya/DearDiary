@@ -11,6 +11,25 @@ router.post('/register', async (req, res) => {
     const { name, email, password } = req.body;
     console.log(`👤 New registration request for: ${email}`);
 
+    // Validation
+    if (!name || !email || !password) {
+        return res.status(400).json({ msg: 'Please provide all fields' });
+    }
+
+    const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+    if (!emailRegex.test(email)) {
+        return res.status(400).json({ msg: 'Please enter a valid email address' });
+    }
+
+    const nameRegex = /^[A-Za-z\s]{2,}$/;
+    if (!nameRegex.test(name)) {
+        return res.status(400).json({ msg: 'Name should only contain letters and be at least 2 chars' });
+    }
+
+    if (password.length < 6) {
+        return res.status(400).json({ msg: 'Password must be at least 6 characters' });
+    }
+
     try {
         let user = await User.findOne({ email });
         if (user) {

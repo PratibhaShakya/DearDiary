@@ -62,18 +62,24 @@
             </div>
             <div class="benefits-grid">
                 <div class="benefit-card">
-                    <div class="benefit-icon">✍️</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </div>
                     <h3>Rich Text Editor</h3>
                     <p>Express yourself with fonts, colors, emojis, images, and even drawings. Make every entry uniquely
                         yours.</p>
                 </div>
                 <div class="benefit-card">
-                    <div class="benefit-icon">🔒</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
                     <h3>100% Private</h3>
                     <p>Your thoughts are encrypted and secure. Only you can access your entries. No one else.</p>
                 </div>
                 <div class="benefit-card">
-                    <div class="benefit-icon">✨</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/><circle cx="12" cy="12" r="4"/></svg>
+                    </div>
                     <h3>Calm Atmosphere</h3>
                     <p>Relaxing music and daily affirmations to help you find your peace.
                     </p>
@@ -179,47 +185,7 @@
 
 
 
-    <!-- Companion Cat -->
-    <div id="companion">
-        <div class="speech-bubble" id="speechBubble">
-            <button class="close-bubble" onclick="closeSpeechBubble()">×</button>
-            <p id="companionMessage"></p>
-        </div>
 
-        <svg class="companion-character" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
-            onclick="toggleSpeechBubble()">
-            <ellipse cx="100" cy="130" rx="55" ry="65" fill="#D4A373" />
-            <circle cx="100" cy="75" r="45" fill="#E8C4A0" />
-            <path d="M 65 40 L 55 10 L 80 45 Z" fill="#D4A373" />
-            <path d="M 65 40 L 60 20 L 75 42 Z" fill="#F5D7B8" />
-            <path d="M 135 40 L 145 10 L 120 45 Z" fill="#D4A373" />
-            <path d="M 135 40 L 140 20 L 125 42 Z" fill="#F5D7B8" />
-            <ellipse cx="85" cy="70" rx="8" ry="12" fill="#3E2723" />
-            <ellipse cx="87" cy="67" rx="3" ry="4" fill="white" />
-            <ellipse cx="115" cy="70" rx="8" ry="12" fill="#3E2723" />
-            <ellipse cx="117" cy="67" rx="3" ry="4" fill="white" />
-            <path d="M 100 85 L 95 90 L 100 92 L 105 90 Z" fill="#C97B63" />
-            <path d="M 100 92 Q 95 95 90 93" stroke="#3E2723" stroke-width="2" fill="none" />
-            <path d="M 100 92 Q 105 95 110 93" stroke="#3E2723" stroke-width="2" fill="none" />
-            <line x1="50" y1="75" x2="75" y2="73" stroke="#3E2723" stroke-width="1.5" />
-            <line x1="50" y1="80" x2="75" y2="80" stroke="#3E2723" stroke-width="1.5" />
-            <line x1="50" y1="85" x2="75" y2="87" stroke="#3E2723" stroke-width="1.5" />
-            <line x1="150" y1="75" x2="125" y2="73" stroke="#3E2723" stroke-width="1.5" />
-            <line x1="150" y1="80" x2="125" y2="80" stroke="#3E2723" stroke-width="1.5" />
-            <line x1="150" y1="85" x2="125" y2="87" stroke="#3E2723" stroke-width="1.5" />
-            <circle cx="75" cy="82" r="6" fill="#F5D7B8" opacity="0.6" />
-            <circle cx="125" cy="82" r="6" fill="#F5D7B8" opacity="0.6" />
-            <ellipse cx="100" cy="145" rx="35" ry="45" fill="#F5E5D3" />
-            <ellipse cx="75" cy="175" rx="12" ry="20" fill="#D4A373" />
-            <ellipse cx="75" cy="185" rx="10" ry="8" fill="#E8C4A0" />
-            <ellipse cx="125" cy="175" rx="12" ry="20" fill="#D4A373" />
-            <ellipse cx="125" cy="185" rx="10" ry="8" fill="#E8C4A0" />
-            <path d="M 145 130 Q 170 120 175 95 Q 178 85 172 82" stroke="#D4A373" stroke-width="18" fill="none"
-                stroke-linecap="round" />
-            <path d="M 100 140 L 95 145 Q 90 150 95 155 Q 100 160 100 160 Q 100 160 105 155 Q 110 150 105 145 Z"
-                fill="#E07A7A" opacity="0.7" />
-        </svg>
-    </div>
 
     <script src="js/api.js"></script>
     <script src="js/state.js"></script>

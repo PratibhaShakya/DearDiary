@@ -1,29 +1,51 @@
-# DearDiary Backend Setup
+# 🚀 Running DearDiary Locally
 
-It looks like your computer is missing the **MongoDB Database Server**, or it is not running.
-The application needs this database to store valid users and diary entries.
+Follow these steps to get DearDiary running on your computer with all the AI features enabled.
 
-## How to Fix
+## 1. Prerequisites
+- **Node.js**: Installed on your machine.
+- **MongoDB**: Installed locally or a [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) cloud connection string.
 
-### Option 1: You verified you have MongoDB installed
-1. Open a terminal/command prompt.
-2. Type `mongod` and press Enter.
-3. If it starts (you see lines of text appearing), keep that window OPEN.
-4. Open a **new** terminal for your project and run `node server.js`.
+## 2. Install Dependencies
+Open your project folder in a terminal and run:
+```bash
+npm install
+```
 
-### Option 2: You don't have MongoDB installed
-MongoDB Compass is just a viewer; it does not include the database itself.
+## 3. Configure Environment Variables
+1. Find the file named `.env.example`.
+2. Create a copy of it and rename the copy to `.env`.
+3. Open `.env` in your editor and fill in the values:
+   - `MONGO_URI`: Use `mongodb://127.0.0.1:27017/deardiary` for local database.
+   - `JWT_SECRET`: Any random long text (used for login security).
+   - **`GEMINI_API_KEY`**: Get your free key from [Google AI Studio](https://aistudio.google.com/). **This is required for the chatbot and auto-tagging to work.**
 
-1. **Download MongoDB Community Server**:
-   - Go to: [https://www.mongodb.com/try/download/community](https://www.mongodb.com/try/download/community)
-   - Download the MSI installer for Windows.
-2. **Install**:
-   - Run the installer.
-   - **Crucial**: Select "Install MongoDB as a Service" (this is usually checked by default).
-   - This ensures MongoDB runs automatically when you turn on your computer.
-3. **Verify**:
-   - After installation, open a new terminal and type `mongod --version`.
-   - Or just try running `node server.js` again.
+## 4. Run the Project
+You can now start the server:
 
-## Need Help?
-If you are stuck, you can use a free cloud database like **MongoDB Atlas** instead of installing it locally. Let me know if you want to switch to the cloud!
+**For Development (auto-restarts on change):**
+```bash
+npm run dev
+```
+
+**For Production Style:**
+```bash
+npm start
+```
+
+## 5. View the App
+Once the terminal says `🚀 Server running on http://localhost:5000`, open your browser and go to:
+[http://localhost:5000](http://localhost:5000)
+
+---
+
+## 🛠️ Troubleshooting AI Features
+If the Companion isn't replying or tags aren't appearing:
+1. Check that your `GEMINI_API_KEY` in the `.env` file is correct.
+2. Ensure you have restarted the server after saving the `.env` file.
+3. Check the terminal for any "AI Classification Error" or "AI Chat Error" messages.
+
+## 🗃️ Troubleshooting Database
+If you see "MongoDB Connection Error":
+- Ensure MongoDB is installed and running.
+- In Windows, you can usually start it by running `mongod` in a terminal or ensuring the "MongoDB" Service is started in Task Manager.
